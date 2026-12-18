@@ -15,9 +15,14 @@ function deliver(path: string, text: string): void {
   writeFileSync(path, text + "\n", "utf8");
 }
 
+// The gate: one line, at most 25 words and 200 characters. A cat keeps
+// its notice short; anything longer would look like it still cared.
 const words = RESIGNATION.split(/\s+/).filter(Boolean);
 if (words.length > 25 || RESIGNATION.length > 200) {
   throw new Error(`resignation too long: ${words.length} words, ${RESIGNATION.length} chars`);
+}
+if (RESIGNATION.includes("\n")) {
+  throw new Error("a resignation left on the counter is a single line");
 }
 
 deliver("/output/entry.txt", RESIGNATION);
